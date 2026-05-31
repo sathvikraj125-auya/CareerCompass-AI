@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CareerCompass AI</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <div class="app">
+        <aside class="sidebar panel">
+            <div class="brand-row">
+                <div>
+                    <div class="brand">CareerCompass AI</div>
+                    <div class="brand-sub">Navigate your future with AI</div>
+                </div>
+                <button id="themeBtn" class="icon-btn" title="Toggle theme">☾</button>
+            </div>
+
+            <div class="side-card">
+                <div class="side-title">How it works</div>
+                <p class="side-text">
+                    Enter your goal, level, time, and interests. The AI returns a full roadmap with skills, projects, salary path, resources, and interview prep.
+                </p>
+            </div>
+
+            <div class="side-card">
+                <div class="side-title">History</div>
+                <div id="historyList" class="history-list"></div>
+                <button id="clearHistoryBtn" class="ghost-btn">Clear history</button>
+            </div>
+
+            <div class="side-card">
+                <div class="side-title">Quick modes</div>
+                <div class="mode-grid">
+                    <button class="mode-btn active" data-mode="roadmap">Roadmap</button>
+                    <button class="mode-btn" data-mode="interview">Interview</button>
+                    <button class="mode-btn" data-mode="projects">Projects</button>
+                    <button class="mode-btn" data-mode="salary">Salary</button>
+                    <button class="mode-btn" data-mode="fast-track">Fast track</button>
+                    <button class="mode-btn" data-mode="beginner">Beginner</button>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main">
+            <header class="hero panel">
+                <div>
+                    <div class="eyebrow">AI career planning</div>
+                    <h1>Build a realistic path, not random motivation.</h1>
+                    <p class="hero-text">
+                        Get a practical roadmap, skill gaps, projects, salary path, resources, and interview prep in one shot.
+                    </p>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span>Structured output</span>
+                        <strong>10 sections</strong>
+                    </div>
+                    <div class="stat">
+                        <span>Works for</span>
+                        <strong>any career</strong>
+                    </div>
+                    <div class="stat">
+                        <span>Best for</span>
+                        <strong>students, switchers</strong>
+                    </div>
+                </div>
+            </header>
+
+            <section class="panel form-panel">
+                <div class="form-grid">
+                    <label>
+                        Dream career
+                        <input id="career" type="text" placeholder="AI Engineer, UI Designer, Data Analyst..." />
+                    </label>
+
+                    <label>
+                        Current level
+                        <select id="level">
+                            <option value="">Select level</option>
+                            <option>Beginner</option>
+                            <option>Intermediate</option>
+                            <option>Advanced</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Study hours per day
+                        <input id="hours" type="text" placeholder="Example: 3" />
+                    </label>
+
+                    <label>
+                        Interests
+                        <input id="interests" type="text" placeholder="AI, coding, design, finance..." />
+                    </label>
+
+                    <label>
+                        Location
+                        <input id="location" type="text" placeholder="India, USA, UK..." />
+                    </label>
+
+                    <label>
+                        Goal detail
+                        <input id="goals" type="text" placeholder="Job, internship, freelance, startup..." />
+                    </label>
+                </div>
+
+                <div class="action-row">
+                    <button id="sampleBtn" class="secondary-btn">Fill sample</button>
+                    <button id="clearBtn" class="secondary-btn">Clear</button>
+                    <button id="generateBtn" class="primary-btn">Generate roadmap</button>
+                </div>
+
+                <div id="loading" class="loading hidden">
+                    <span class="spinner"></span>
+                    Building your roadmap...
+                </div>
+            </section>
+
+            <section id="resultWrap" class="result-wrap hidden">
+                <div class="result-top panel">
+                    <div>
+                        <div class="eyebrow">Your AI plan</div>
+                        <h2 id="resultTitle">Career roadmap</h2>
+                        <p id="resultSummary" class="result-summary"></p>
+                    </div>
+
+                    <div class="score-box">
+                        <div class="score-ring">
+                            <span id="scoreValue">0</span>
+                            <small>% fit</small>
+                        </div>
+                        <div class="score-meta">
+                            <div id="difficultyBadge" class="badge">Moderate</div>
+                            <div class="score-note">Personalized difficulty</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <button id="copyBtn" class="secondary-btn">Copy JSON</button>
+                    <button id="downloadBtn" class="secondary-btn">Download JSON</button>
+                    <button id="reuseBtn" class="secondary-btn">Reuse last result</button>
+                </div>
+
+                <div class="cards-grid">
+                    <section class="panel card">
+                        <div class="card-head">
+                            <h3>Roadmap</h3>
+                            <span class="card-sub">Phased plan</span>
+                        </div>
+                        <div id="roadmapList" class="stack-list"></div>
+                    </section>
+
+                    <section class="panel card">
+                        <div class="card-head">
+                            <h3>Skill gaps</h3>
+                            <span class="card-sub">What to learn first</span>
+                        </div>
+                        <div id="skillsList" class="chip-list"></div>
+                    </section>
+
+                    <section class="panel card">
+                        <div class="card-head">
+                            <h3>Projects</h3>
+                            <span class="card-sub">Portfolio builders</span>
+                        </div>
+                        <div id="projectsList" class="stack-list"></div>
+                    </section>
+
+                    <section class="panel card">
+                        <div class="card-head">
+                            <h3>Salary path</h3>
+                            <span class="card-sub">Approximate progression</span>
+                        </div>
+                        <div id="salaryList" class="stack-list"></div>
+                    </section>
+
+                    <section class="panel card">
+                        <div class="card-head">
+                            <h3>Resources</h3>
+                            <span class="card-sub">Free or accessible</span>
+                        </div>
+                        <div id="resourcesList" class="stack-list"></div>
+                    </section>
+
+                    <section class="panel card">
+                        <div class="card-head">
+                            <h3>Mistakes to avoid</h3>
+                            <span class="card-sub">Common traps</span>
+                        </div>
+                        <ul id="mistakesList" class="bullet-list"></ul>
+                    </section>
+
+                    <section class="panel card">
+                        <div class="card-head">
+                            <h3>Interview prep</h3>
+                            <span class="card-sub">What recruiters ask</span>
+                        </div>
+                        <ul id="interviewList" class="bullet-list"></ul>
+                    </section>
+
+                    <section class="panel card">
+                        <div class="card-head">
+                            <h3>Daily routine</h3>
+                            <span class="card-sub">Simple routine</span>
+                        </div>
+                        <ul id="routineList" class="bullet-list"></ul>
+                    </section>
+
+                    <section class="panel card">
+                        <div class="card-head">
+                            <h3>Next steps</h3>
+                            <span class="card-sub">Immediate action</span>
+                        </div>
+                        <ul id="nextStepsList" class="bullet-list"></ul>
+                    </section>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <template id="historyTemplate">
+        <button class="history-item" type="button">
+            <strong></strong>
+            <span></span>
+        </button>
+    </template>
+
+    <script src="script.js"></script>
+    <script src="addons/feature-pack-2.js"></script>
+</body>
+</html>
+    <script src="script.js"></script>
+    <script src="addons/feature-pack-2.js"></script>
+    <script src="addons/sathvik-brand-motion.js"></script>
+    <script src="addons/career-expansion-ui.js"></script>
+</body>
+</html>
